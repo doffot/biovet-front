@@ -137,6 +137,7 @@ export function StaffTable({ staff, onEdit, onDelete }: StaffTableProps) {
                           </span>
                         )}
                       </div>
+                      {member.phone && <p className="sm:hidden text-xs">{member.phone}</p>}
                     </div>
                   </div>
                 </td>

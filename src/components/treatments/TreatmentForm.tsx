@@ -260,7 +260,7 @@ export default function TreatmentForm({
         <label className="label">
           Estado del Tratamiento <span className="text-danger-500">*</span>
         </label>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           {statusTypes.map((status) => (
             <label key={status} className="flex items-center gap-2 cursor-pointer">
               <input

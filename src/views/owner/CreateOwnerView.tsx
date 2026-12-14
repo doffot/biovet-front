@@ -103,7 +103,7 @@ export default function CreateOwnerView() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto pb-24 lg:pb-0">
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
         <button onClick={() => navigate(-1)} className="btn-icon-neutral">
@@ -295,7 +295,7 @@ export default function CreateOwnerView() {
           </div>
 
           {/* Footer con botones */}
-          <div className="px-6 py-4 bg-surface-50 dark:bg-dark-300 border-t border-surface-200 dark:border-slate-700 flex items-center justify-between">
+          <div className="px-6 py-4 bg-surface-50 dark:bg-dark-300 border-t border-surface-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               <span className="text-danger-500">*</span> Campos obligatorios
             </p>

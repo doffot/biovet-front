@@ -41,13 +41,14 @@ export default function CreateDewormingModal({
   const { register, handleSubmit, watch, setValue } =
     useForm<DewormingFormData>({
       defaultValues: {
-        applicationDate: new Date().toISOString().split("T")[0],
-        source: "Interno",
-        dewormingType: "Interna",
-        productName: "",
-        dose: "",
-        cost: 0,
-        productId: "",
+        applicationDate: (dewormingToEdit?.applicationDate ?? new Date().toISOString()).split("T")[0],
+        nextApplicationDate: dewormingToEdit?.nextApplicationDate?.split("T")[0] ?? "",
+        source: dewormingToEdit?.source ?? "Interno",
+        dewormingType: dewormingToEdit?.dewormingType ?? "Interna",
+        productName: dewormingToEdit?.productName ?? "",
+        dose: dewormingToEdit?.dose ?? "",
+        cost: dewormingToEdit?.cost ?? 0,
+        productId: dewormingToEdit?.productId ?? "",
         isFullUnit: true,
         quantity: 1,
       },

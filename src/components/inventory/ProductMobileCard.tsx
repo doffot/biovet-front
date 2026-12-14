@@ -40,6 +40,10 @@ export function ProductMobileCard({
           {formatPrice(product.salePrice)}
         </p>
       </div>
+      {product.description && <p className="text-sm break-words">{product.description}</p>}
+      {product.divisible && product.salePricePerDose != null && (
+        <p className="text-sm">Por {product.doseUnit || "dosis"}: {formatPrice(product.salePricePerDose)}</p>
+      )}
 
       {/* Info */}
       <div className="flex items-center justify-between">

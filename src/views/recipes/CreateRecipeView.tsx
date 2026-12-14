@@ -56,14 +56,14 @@ export default function CreateRecipeView() {
         
         {/* Header */}
         <header className="shrink-0 bg-linear-to-r from-rose-500 to-rose-600 text-white px-4 sm:px-6 py-4 shadow-md">
-          <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-4">
+          <div className="max-w-4xl mx-auto flex items-center justify-between max-lg:gap-2">
+            <div className="flex items-center gap-4 max-sm:gap-1 max-lg:min-w-0">
               <button type="button" onClick={handleClose} className="p-2 rounded-xl hover:bg-white/10 transition-colors">
                 <X className="w-6 h-6" />
               </button>
               <div>
-                <h1 className="text-xl font-bold font-heading flex items-center gap-2">
-                  <FileText className="w-5 h-5" /> Nueva Receta
+                <h1 className="text-xl max-sm:text-base font-bold font-heading flex items-center gap-2">
+                  <FileText className="w-5 h-5 max-sm:hidden" /> Nueva Receta
                 </h1>
                 <p className="text-rose-100 text-xs font-medium">Prescripción de medicamentos</p>
               </div>
@@ -74,14 +74,14 @@ export default function CreateRecipeView() {
               type="button"
               onClick={triggerSubmit}
               disabled={isPending}
-              className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 active:bg-white/40 rounded-xl font-medium transition-colors disabled:opacity-50"
+              className="lg:hidden flex shrink-0 min-h-11 items-center gap-2 px-4 max-sm:px-3 max-sm:text-sm py-2 bg-white/20 hover:bg-white/30 active:bg-white/40 rounded-xl font-medium transition-colors disabled:opacity-50"
             >
               {isPending ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <Save className="w-5 h-5" />
               )}
-              <span className="hidden sm:inline">Guardar</span>
+              <span>Guardar</span>
             </button>
           </div>
         </header>

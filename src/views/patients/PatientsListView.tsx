@@ -10,6 +10,8 @@ export default function PatientsListView() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [species, setSpecies] = useState("");
+  const [ascending, setAscending] = useState(true);
 
   const { data: patients = [], isLoading } = useQuery({
     queryKey: ["patients"],
@@ -17,11 +19,32 @@ export default function PatientsListView() {
   });
 
   const filteredPatients = useMemo(() => {
-    return patients.filter(p => 
-      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (typeof p.owner === 'object' && p.owner.name.toLowerCase().includes(searchTerm.toLowerCase()))
-    );
-  }, [patients, searchTerm]);
+    const query = searchTerm.trim().toLowerCase();
+    return patients.filter(p =>
+      (!species || p.species === species) &&
+      [p.name, p.breed, typeof p.owner === "object" ? p.owner.name : ""]
+        .some(value => value?.toLowerCase().includes(query))
+    ).sort((a, b) => a.name.localeCompare(b.name, "es") * (ascending ? 1 : -1));
+  }, [patients, searchTerm, species, ascending]);
+
+  const selected = filteredPatients.filter(p => selectedIds.has(p._id));
+  const exportPatients = () => {
+    const rows = (selected.length ? selected : filteredPatients).map(p => [
+      p.name, p.species, p.breed, typeof p.owner === "object" ? p.owner.name : "", p.birthDate, p.weight
+    ]);
+    const escapeCell = (value: unknown) => {
+      const raw = String(value ?? "");
+      const safe = /^\s*[=+@-]/.test(raw) ? "'" + raw : raw;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const csv = [["Paciente", "Especie", "Raza", "Responsable", "Nacimiento", "Peso (kg)"], ...rows]
+      .map(row => row.map(escapeCell).join(",")).join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+    link.download = "pacientes.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
 
   if (isLoading) return <Spinner fullScreen size="xl" />;
 
@@ -29,7 +52,7 @@ export default function PatientsListView() {
     <div className="flex flex-col h-full dark:bg-dark-300">
       
       {/* HEADER */}
-      <div className="px-8 py-6 space-y-6">
+      <div className="px-3 sm:px-8 py-6 space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button onClick={() => navigate(-1)} className="text-slate-400 hover:text-slate-600 transition-colors">
@@ -57,14 +80,14 @@ export default function PatientsListView() {
         </div>
 <div className="border border-biovet-200/50"></div>
         {/* BARRA DE BÚSQUEDA Y FILTROS - CLON DE TU IMAGEN 1 */}
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative w-full md:flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
             <input
               type="text"
               placeholder="Buscar por nombre, raza o responsable..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); setSelectedIds(new Set()); }}
               className="w-full pl-11 pr-4 py-2.5 bg-white dark:bg-dark-200 border border-slate-200 dark:border-dark-100 rounded-lg text-sm placeholder:text-slate-300 focus:ring-1 focus:ring-[#00738c] outline-none transition-all shadow-sm"
             />
           </div>
@@ -73,30 +96,31 @@ export default function PatientsListView() {
             <div className="pl-3 text-slate-300">
               <Filter size={18} />
             </div>
-            <select className="pl-2 pr-8 py-2.5 bg-transparent text-sm font-medium text-slate-600 dark:text-slate-300 outline-none appearance-none cursor-pointer">
-              <option>Todos</option>
-              <option>Canino</option>
-              <option>Felino</option>
+            <select aria-label="Especie" className="max-w-32 bg-transparent dark:bg-dark-200 p-2" value={species}
+              onChange={e => { setSpecies(e.target.value); setSelectedIds(new Set()); }}>
+              <option value="">Todos</option>
+              {[...new Set(patients.map(p => p.species))].sort().map(value =>
+                <option key={value} value={value}>{value}</option> )}
             </select>
           </div>
 
           <button 
-            onClick={() => {}} 
+            onClick={exportPatients} disabled={!filteredPatients.length}
             className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-dark-200 border border-slate-200 dark:border-dark-100 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-all shadow-sm"
           >
             <Download size={18} className="text-[#00738c]" />
-            Exportar
+            Exportar {selected.length ? "(" + selected.length + ")" : ""}
           </button>
         </div>
       </div>
 
       {/* TABLA */}
-      <div className="flex-1 px-8 pb-8">
+      <div className="flex-1 px-2 sm:px-8 pb-24 lg:pb-8">
         <PatientTable
           patients={filteredPatients}
           sortField="name"
-          sortDirection="asc"
-          onSort={() => {}}
+          sortDirection={ascending ? "asc" : "desc"}
+          onSort={() => setAscending(prev => !prev)}
           selectedIds={selectedIds}
           allSelected={selectedIds.size === filteredPatients.length}
           onSelectAll={(checked) => {
@@ -109,7 +133,10 @@ export default function PatientsListView() {
             setSelectedIds(next);
           }}
           onNavigate={(id) => navigate(`/patients/${id}`)}
-          onWhatsApp={() => {}}
+          onWhatsApp={phone => {
+            const digits = phone.replace(/\D/g, "");
+            if (digits) window.open("https://wa.me/" + digits, "_blank", "noopener,noreferrer");
+          }}
         />
       </div>
     </div>

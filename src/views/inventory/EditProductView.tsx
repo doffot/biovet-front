@@ -200,12 +200,12 @@ export default function EditProductView() {
               {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span className="hidden sm:inline">Guardando...</span>
+                  <span>Guardando...</span>
                 </>
               ) : (
                 <>
                   <Save className="w-4 h-4" />
-                  <span className="hidden sm:inline">Guardar</span>
+                  <span>Guardar</span>
                 </>
               )}
             </button>

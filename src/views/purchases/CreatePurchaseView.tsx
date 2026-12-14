@@ -1,6 +1,6 @@
 // src/views/purchases/CreatePurchaseView.tsx
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -34,6 +34,7 @@ const paymentMethods = [
 export default function CreatePurchaseView() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const requestedProduct = useLocation().state?.productId;
 
   const [formData, setFormData] = useState<PurchaseFormData>({
     provider: "",
@@ -43,11 +44,23 @@ export default function CreatePurchaseView() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [prefillPending, setPrefillPending] = useState(Boolean(requestedProduct));
 
   const { data: products = [] } = useQuery({
     queryKey: ["products", "active"],
     queryFn: getActiveProducts,
   });
+
+  if (prefillPending && products.length) {
+    setPrefillPending(false);
+    const product = products.find(p => p._id === requestedProduct);
+    const productId = product?._id;
+    if (product && productId && formData.items[0] === initialItem) {
+      setFormData(prev => ({ ...prev, items: prev.items.map((item, index) =>
+        index === 0 ? { ...item, productId, productName: product.name } : item
+      ) }));
+    }
+  }
 
   const { mutate, isPending } = useMutation({
     mutationFn: createPurchase,

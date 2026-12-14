@@ -22,7 +22,7 @@ export function QuickTestFooter({
   onSubmit,
 }: QuickTestFooterProps) {
   return (
-    <footer className="shrink-0 fixed bottom-0 left-0 right-0 sm:relative bg-white dark:bg-dark-200 border-t border-surface-200 dark:border-dark-100 px-4 sm:px-6 py-3 sm:py-4 mb-16 sm:mb-0 z-10">
+    <footer className="shrink-0 fixed bottom-0 left-0 right-0 sm:relative bg-white dark:bg-dark-200 border-t border-surface-200 dark:border-dark-100 px-4 sm:px-6 py-3 sm:py-4 mb-16 lg:mb-0 z-10">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         {/* Indicadores - Desktop */}
         <div className="hidden md:flex items-center gap-2">

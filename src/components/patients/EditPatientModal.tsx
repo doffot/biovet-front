@@ -48,7 +48,7 @@ export function EditPatientModal({ isOpen, onClose, patient }: EditPatientModalP
 
   return (
     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white dark:bg-dark-200 w-full max-w-2xl rounded-4xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+      <div className="bg-white dark:bg-dark-200 w-full max-w-2xl rounded-4xl shadow-2xl max-h-full overflow-y-auto border border-slate-200 dark:border-slate-800">
         {/* Header Modal */}
         <div className="px-8 py-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-white/5">
           <div className="flex items-center gap-3">
@@ -120,14 +120,14 @@ export function EditPatientModal({ isOpen, onClose, patient }: EditPatientModalP
         </div>
 
         {/* Footer Modal */}
-        <div className="px-8 py-6 bg-slate-50 dark:bg-white/5 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+        <div className="px-8 py-6 bg-slate-50 dark:bg-white/5 border-t border-slate-100 dark:border-slate-800 flex max-sm:flex-col-reverse max-sm:px-4 justify-end gap-3">
           <button onClick={onClose} className="px-6 py-2.5 rounded-xl font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
             Cancelar
           </button>
           <button 
             onClick={handleSave}
             disabled={isPending}
-            className="flex items-center gap-2 px-8 py-2.5 bg-biovet-500 hover:bg-biovet-600 text-white rounded-xl font-bold shadow-lg shadow-biovet-500/30 transition-all disabled:opacity-50"
+            className="flex items-center justify-center max-sm:px-3 gap-2 px-8 py-2.5 bg-biovet-500 hover:bg-biovet-600 text-white rounded-xl font-bold shadow-lg shadow-biovet-500/30 transition-all disabled:opacity-50"
           >
             {isPending ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={18} />}
             Guardar Cambios

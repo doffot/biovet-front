@@ -268,6 +268,10 @@ export default function OwnersView() {
               </div>
             </div>
 
+            <button type="button" onClick={() => setShowExportModal(true)}
+              className="btn-secondary shrink-0 text-sm" disabled={!filteredOwners.length}>
+              <Download size={16} /> Exportar
+            </button>
             <Link to="/owners/create" className="btn-icon-primary fixed bottom-20 right-4 z-40 shadow-lg">
               <Plus size={24} />
             </Link>
@@ -355,6 +359,26 @@ export default function OwnersView() {
           </div>
         )}
 
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
+          <label className="flex items-center gap-2">
+            <input type="checkbox" disabled={!paginatedOwners.length}
+              checked={paginatedOwners.length > 0 && paginatedOwners.every(o => selectedIds.has(o._id))}
+              onChange={e => handleSelectAll(e.target.checked)} />
+            Seleccionar página
+          </label>
+          <div className="flex gap-2">
+            <select aria-label="Ordenar propietarios" className="bg-transparent dark:bg-dark-200" value={sortField}
+              onChange={e => { handleSort(e.target.value as SortField); setCurrentPage(1); }}>
+              <option value="name">Nombre</option>
+              <option value="petsCount">Mascotas</option>
+              <option value="lastVisit">Última visita</option>
+              <option value="totalDebt">Deuda</option>
+            </select>
+            <button type="button" className="p-2" aria-label="Invertir orden" onClick={() => handleSort(sortField)}>
+              {sortDirection === "asc" ? "↑" : "↓"}
+            </button>
+          </div>
+        </div>
         {/* Contenido - Mobile */}
         <div className="flex-1 px-4 pb-24 overflow-y-auto"> {/* pb-24 para bottom navbar */}
           {paginatedOwners.length === 0 ? (

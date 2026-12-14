@@ -437,6 +437,7 @@ export function InvoiceReportTable({ invoices }: InvoiceReportTableProps) {
                             {ownerPhone}
                           </p>
                         )}
+                        <p className="md:hidden text-xs">{getItemsSummary(invoice)} · {getPatientName(invoice)}</p>
                       </td>
 
                       {/* Descripción */}
@@ -459,6 +460,7 @@ export function InvoiceReportTable({ invoices }: InvoiceReportTableProps) {
                         <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                           {formatCurrency(invoice.total)}
                         </span>
+                        <p className="sm:hidden text-xs whitespace-nowrap">Pagado: {formatCurrency(paidUSD, "USD")}<br />{formatCurrency(paidBs, "Bs")}</p>
                       </td>
 
                       {/* Pagado USD */}

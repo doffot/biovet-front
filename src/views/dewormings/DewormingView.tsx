@@ -220,12 +220,15 @@ export default function DewormingView() {
       )}
 
       {/* Modal Crear/Editar */}
-      <CreateDewormingModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        patient={patient}
-        dewormingToEdit={editItem}
-      />
+      {isModalOpen && (
+        <CreateDewormingModal
+          key={editItem?._id ?? "new"}
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          patient={patient}
+          dewormingToEdit={editItem}
+        />
+      )}
 
       {/* ══════════════════════════════════════════
           NUEVO: Modal Ver Detalle

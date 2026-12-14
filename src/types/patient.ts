@@ -4,6 +4,7 @@ import { z } from "zod";
 const OwnerPopulatedSchema = z.object({
   _id: z.string(),
   name: z.string(),
+  contact: z.string().nullish().catch(undefined),
 });
 
 export const OwnerFieldSchema = z.union([

@@ -56,7 +56,7 @@ export default function PatientTable({
   };
 
  
-  const gridLayout = "grid grid-cols-[50px_70px_1fr_60px] md:grid-cols-[50px_80px_1fr_100px_100px] lg:grid-cols-[50px_80px_1fr_120px_180px_110px_100px_70px]";
+  const gridLayout = "grid grid-cols-[32px_52px_minmax(0,1fr)_40px] md:grid-cols-[50px_80px_1fr_100px_100px] lg:grid-cols-[50px_80px_1fr_120px_180px_110px_100px_70px]";
 
   return (
     <div className="flex flex-col overflow-hidden bg-white dark:bg-dark-200 rounded-xl border border-[#cee3e8] dark:border-dark-100 shadow-sm">
@@ -87,7 +87,7 @@ export default function PatientTable({
         <div className="flex flex-col divide-y divide-[#e7f1f4] dark:divide-dark-100">
           {patients.map((patient) => {
             const ownerName = typeof patient.owner === 'object' ? patient.owner.name : "Ver Dueño";
-            const ownerContact = typeof patient.owner === 'object' ? (patient.owner as any).contact : "";
+            const ownerContact = typeof patient.owner === "object" ? patient.owner.contact : "";
 
             return (
               <div
@@ -123,6 +123,13 @@ export default function PatientTable({
                 <div className="px-4 py-4 flex flex-col min-w-0">
                   <span className="text-biovet-add dark:text-white font-bold text-md truncate capitalize">{patient.name}</span>
                   <span className="text-gray-400 text-[10px]  capitalize italic tracking-tighter truncate">{patient.breed || "Sin raza"}</span>
+                  <div className="lg:hidden text-xs break-words space-y-1">
+                    <p className="md:hidden">{patient.species}</p>
+                    <p>{getAge(patient.birthDate)}{patient.weight != null && " · " + patient.weight + " kg"}</p>
+                    <p>{ownerName}</p>
+                    {ownerContact && <button className="py-2 text-emerald-600" type="button"
+                      onClick={e => { e.stopPropagation(); onWhatsApp(ownerContact); }}>WhatsApp</button>}
+                  </div>
                 </div>
 
                 {/* Especie */}
@@ -136,12 +143,12 @@ export default function PatientTable({
                 <div className="hidden lg:flex px-4 py-4 flex-col min-w-0">
                   <span className="text-slate-700 dark:text-slate-300 font-bold text-xs truncate">{ownerName}</span>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <button 
+                    {ownerContact && <button type="button" aria-label="WhatsApp del responsable"
                       onClick={(e) => { e.stopPropagation(); onWhatsApp(ownerContact); }}
                       className="text-[#25D366] hover:opacity-70 transition-opacity"
                     >
                       <MessageCircle size={12} fill="currentColor" fillOpacity={0.1} />
-                    </button>
+                    </button>}
                     <span className="text-[10px] text-slate-400 font-medium">Responsable</span>
                   </div>
                 </div>

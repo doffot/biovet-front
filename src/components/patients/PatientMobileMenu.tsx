@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import {
   X, Info, Stethoscope, Bandage, BriefcaseMedical, FileText,
   Syringe, ShieldCheck, Microscope, ScanLine, Scissors,
-  CalendarClock, PawPrint, Edit3, Camera
+  CalendarClock, PawPrint, Edit3, Camera, ClipboardList
 } from "lucide-react";
 import type { Patient } from "@/types/patient";
 
@@ -12,8 +12,8 @@ interface PatientMobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   patient: Patient;
-  onEditClick?: () => void;
-  onPhotoClick?: (e: React.MouseEvent<HTMLDivElement>) => void; // 👈 Actualizado
+  onEditClick: () => void;
+  onPhotoClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 export function PatientMobileMenu({
@@ -33,17 +33,15 @@ export function PatientMobileMenu({
     { to: "deworming", label: "Antiparasit.", icon: ShieldCheck },
     { to: "exams", label: "Exámenes", icon: Microscope },
     { to: "studies", label: "Estudios", icon: ScanLine },
+    { to: "medical-orders", label: "Órdenes", icon: ClipboardList },
     { to: "grooming", label: "Estética", icon: Scissors },
     { to: "appointments", label: "Citas", icon: CalendarClock },
   ];
 
   // 👇 Handler para el click en foto
   const handlePhotoClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    onPhotoClick(e);
     onClose();
-    // Pequeño delay para que el menú cierre antes de abrir el modal
-    setTimeout(() => {
-      onPhotoClick?.(e);
-    }, 100);
   };
 
   return (
@@ -88,7 +86,7 @@ export function PatientMobileMenu({
           <button
             onClick={() => {
               onClose();
-              onEditClick?.();
+              onEditClick();
             }}
             className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-biovet-50 dark:bg-biovet-500/10 text-biovet-600 dark:text-biovet-400 border border-biovet-100 dark:border-biovet-500/20 active:scale-95 transition-all"
           >

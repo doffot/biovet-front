@@ -495,6 +495,7 @@ export function GroomingReportTable({
                             {service.ownerPhone}
                           </p>
                         )}
+                        <p className="md:hidden text-xs">{service.service} · {service.patientName}</p>
                       </td>
 
                       {/* Servicio */}
@@ -519,6 +520,7 @@ export function GroomingReportTable({
                         <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                           {formatCurrency(service.cost || 0)}
                         </span>
+                        <p className="sm:hidden text-xs whitespace-nowrap">Pagado: {formatCurrency(paidUSD, "USD")}<br />{formatCurrency(paidBs, "Bs")}</p>
                       </td>
 
                       {/* Pagado USD */}

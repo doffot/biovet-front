@@ -6,7 +6,7 @@ export default function AuthLayout() {
   const isLoginPage = location.pathname === '/auth/login';
 
   return (
-    <div className="min-h-screen flex relative overflow-hidden">
+    <div className="min-h-screen flex relative">
       {/* Fondo - Imagen completa */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -48,17 +48,17 @@ export default function AuthLayout() {
       </div>
 
       {/* Contenedor principal */}
-      <div className="absolute inset-0 flex flex-col lg:flex-row z-10">
+      <div className="relative w-full flex flex-col lg:flex-row z-10">
         
         {/* Columna izquierda - Branding */}
         <div className="hidden lg:flex lg:w-1/2 items-center justify-center p-8">
-          <div className="max-w-xl">
+          <div className="w-full max-w-xl min-w-0">
             {/* Título - Usando Space Grotesk (font-heading) y paleta Cian */}
-            <h1 className="text-7xl lg:text-8xl font-black text-white leading-tight mb-2 drop-shadow-2xl font-heading italic uppercase">
+            <h1 className="text-[min(5.8vw,5rem)] font-black text-white leading-tight mb-2 drop-shadow-2xl font-heading italic uppercase">
               BioVetTrack
             </h1>
             {/* Eslogan solicitado */}
-            <p className="text-3xl lg:text-4xl font-bold text-success-400 drop-shadow-lg mb-8 uppercase tracking-tight">
+            <p className="text-[min(3vw,2.25rem)] font-bold text-success-400 drop-shadow-lg mb-8 uppercase tracking-tight">
               Control Clínico Avanzado
             </p>
 
@@ -87,14 +87,14 @@ export default function AuthLayout() {
         </div>
 
         {/* Columna derecha - Formulario */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-4 md:p-8">
+        <div className="w-full lg:w-1/2 flex flex-1 items-center justify-center px-4 pt-20 pb-4 md:px-8 md:pt-24 md:pb-8">
           <div className="w-full max-w-md">
             {/* Logo */}
             <div className="flex justify-center mb-6 md:mb-4">
               <img
                 src="/logobiovet.png"
                 alt="BioVetTrack Logo"
-                className="h-32 md:h-48 w-auto drop-shadow-2xl"
+                className="h-24 sm:h-32 md:h-36 2xl:h-48 w-auto drop-shadow-2xl"
               />
             </div>
 

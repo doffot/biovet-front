@@ -1,5 +1,5 @@
 // src/components/owners/EditOwnerModal.tsx
-import { useEffect } from "react";
+
 import { useForm } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { X, Save } from "lucide-react";
@@ -44,6 +44,11 @@ function parseContact(contact: string): { countryCode: string; phone: string } {
 }
 
 export default function EditOwnerModal({ isOpen, onClose, owner }: EditOwnerModalProps) {
+  if (!isOpen) return null;
+  return <OwnerEditor key={owner._id} owner={owner} onClose={onClose} />;
+}
+
+function OwnerEditor({ owner, onClose }: Omit<EditOwnerModalProps, "isOpen">) {
   const queryClient = useQueryClient();
   
   // Parsear el contact existente
@@ -52,7 +57,6 @@ export default function EditOwnerModal({ isOpen, onClose, owner }: EditOwnerModa
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isDirty },
   } = useForm<OwnerFormInputs>({
     defaultValues: {
@@ -64,22 +68,6 @@ export default function EditOwnerModal({ isOpen, onClose, owner }: EditOwnerModa
       nationalId: owner.nationalId || "",
     },
   });
-
-  // Reset form cuando cambia el owner o se abre el modal
- useEffect(() => {
-    if (isOpen && owner) {
-      const { countryCode, phone } = parseContact(owner.contact);
-      reset({
-        name: owner.name,
-        countryCode,
-        phone,
-        email: owner.email || "",
-        address: owner.address || "",
-        nationalId: owner.nationalId || "",
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, owner._id, reset]); 
 
   const { mutate, isPending } = useMutation({
     mutationFn: updateOwners,
@@ -111,12 +99,10 @@ export default function EditOwnerModal({ isOpen, onClose, owner }: EditOwnerModa
 
   const handleClose = () => {
     if (!isPending) {
-      reset();
+
       onClose();
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <>

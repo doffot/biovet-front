@@ -189,9 +189,9 @@ export default function TimeLineLayout({
           sideOffset={15}
           items={examOptions}
           trigger={
-            <button className={`${isMobile ? colors.buttonMobile : colors.button} text-white px-5 py-3 lg:px-6 lg:py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer`}>
+            <button aria-label="Agregar" className={`${isMobile ? colors.buttonMobile : colors.button} text-white shrink-0 px-3 sm:px-5 py-3 max-sm:text-sm lg:px-6 lg:py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all cursor-pointer`}>
               <PlusCircle size={20} strokeWidth={2.5} />
-              <span className={isMobile ? "" : "hidden lg:inline capitalize"}>
+              <span className={isMobile ? "max-[380px]:sr-only" : "hidden lg:inline capitalize"}>
                 {isMobile ? "Agregar" : "Agregar"}
               </span>
             </button>
@@ -203,10 +203,10 @@ export default function TimeLineLayout({
     return (
       <button
         onClick={onAdd}
-        className={`${isMobile ? colors.buttonMobile : colors.button} text-white px-5 py-3 rounded-lg font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all`}
+        className={`${isMobile ? colors.buttonMobile : colors.button} text-white shrink-0 px-3 sm:px-5 py-3 max-sm:text-sm rounded-lg font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all`}
       >
         <PlusCircle size={20} strokeWidth={2.5} />
-        {isMobile ? "AGREGAR" : "Agregar"}
+        {isMobile ? <span className="max-[380px]:sr-only">AGREGAR</span> : "Agregar"}
       </button>
     );
   };
@@ -250,13 +250,13 @@ export default function TimeLineLayout({
 
       {/* ACTION BAR MOBILE */}
       <div className="lg:hidden fixed bottom-24 left-4 right-4 z-40">
-        <div className="bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-md border border-white/10 p-4 rounded-4xl shadow-2xl flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/10 rounded-2xl flex items-center justify-center text-white">
+        <div className="bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-md border border-white/10 p-2 sm:p-4 rounded-4xl shadow-2xl flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <button onClick={() => navigate(-1)} className="shrink-0 w-10 h-10 bg-white/10 rounded-2xl flex items-center justify-center text-white">
               <ArrowLeft size={20} />
             </button>
             <div>
-              <p className="text-[10px] text-white/40 font-black uppercase tracking-widest mb-1">{title}</p>
+              <p className="text-[10px] text-white/70 font-black uppercase tracking-widest mb-1">{title}</p>
               <p className="text-white font-bold leading-none">{count} {countLabel}</p>
             </div>
           </div>

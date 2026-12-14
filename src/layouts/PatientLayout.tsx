@@ -94,7 +94,7 @@ const navItems = [
     <div className="flex flex-col h-full bg-surface-100 dark:bg-dark-300">
       
       {/* DESKTOP Header */}
-      <div className="hidden lg:flex flex-col h-full">
+      <div className="hidden lg:flex flex-col shrink-0">
         <div className="sticky top-0 z-30 bg-surface-100/95 dark:bg-dark-300/95 backdrop-blur-md border-b border-surface-300 dark:border-dark-100 px-6 pt-6 ">
           <div className="flex items-start justify-between mb-6">
             <div className="flex gap-5">
@@ -140,10 +140,10 @@ const navItems = [
             </div>
           </div>
           
-          <nav className="flex gap-1">
+          <nav className="flex flex-wrap gap-x-1" aria-label="Secciones del paciente">
             {navItems.map(item => (
               <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => `
-                flex items-center gap-1 px-3 py-3 text-[12px] font-medium border-b-2 transition-all
+                flex items-center gap-1 px-2 py-2 2xl:px-3 2xl:py-3 text-[12px] font-medium border-b-2 transition-all
                 ${isActive ? 'border-biovet-add text-biovet-add bg-biovet-add/5' : 'border-transparent text-slate-500 hover:bg-slate-50 dark:hover:bg-dark-100'}
               `}>
                 <item.icon size={16} /> {item.label}
@@ -152,14 +152,10 @@ const navItems = [
           </nav>
         </div>
 
-        <div className="flex-1 overflow-hidden px-6 py-4">
-          <Outlet context={patient} />
-        </div>
       </div>
 
       {/* MOBILE Layout */}
-      <div className="lg:hidden flex flex-col min-h-screen">
-        <div className="sticky top-0 z-40 bg-white dark:bg-dark-200 border-b border-surface-200 dark:border-dark-100">
+        <div className="lg:hidden sticky top-0 z-40 bg-white dark:bg-dark-200 border-b border-surface-200 dark:border-dark-100">
           <div className="px-4 py-3 flex items-center gap-3">
             <button onClick={() => navigate(-1)} className="p-2 -ml-2 text-slate-500"><ArrowLeft size={24} /></button>
             
@@ -185,21 +181,19 @@ const navItems = [
           </div>
         </div>
 
-        <div className="flex-1 pb-24">
+        <div className="flex-1 pb-24 lg:overflow-hidden lg:px-6 lg:py-4 lg:pb-4">
           <Outlet context={patient} />
         </div>
 
-        <PatientBottomTabs />
+      <div className="lg:hidden">
+        <PatientBottomTabs onMore={() => setMobileMenuOpen(true)} />
 
         <PatientMobileMenu 
           isOpen={mobileMenuOpen} 
           onClose={() => setMobileMenuOpen(false)} 
           patient={patient} 
           onEditClick={openEditModal} 
-          onPhotoClick={(e) => {
-            setMobileMenuOpen(false);
-            openPhotoModal(e);
-          }} 
+          onPhotoClick={openPhotoModal}
         />
       </div>
 

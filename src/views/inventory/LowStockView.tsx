@@ -233,6 +233,7 @@ export default function LowStockView() {
    LOW STOCK ITEM
    ======================================== */
 function LowStockItem({ product }: { product: ProductWithInventory }) {
+  const navigate = useNavigate();
   const units = product.inventory?.stockUnits ?? 0;
   const minStock = product.minStock ?? 0;
   const status = getStockStatus(product);
@@ -311,7 +312,7 @@ function LowStockItem({ product }: { product: ProductWithInventory }) {
 
       {/* Action */}
       <button
-        onClick={() => {}}
+        onClick={() => navigate("/purchases/new", { state: { productId: product._id } })}
         className="p-2 rounded-lg bg-biovet-500/10 text-biovet-500 dark:text-biovet-300 hover:bg-biovet-500/20 transition-all cursor-pointer shrink-0"
         title="Registrar compra"
       >

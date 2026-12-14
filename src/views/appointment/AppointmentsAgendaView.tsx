@@ -285,7 +285,7 @@ export default function AppointmentsAgendaView() {
       </div>
 
       {/* ═══ FILTROS ═══ */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+      <div className="flex flex-col md:flex-row gap-3 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-500 dark:text-slate-400" />
           <input
@@ -315,7 +315,8 @@ export default function AppointmentsAgendaView() {
           onChange={(e) =>
             setTypeFilter(e.target.value as AppointmentType | "all")
           }
-          className="input w-auto hidden md:block"
+          aria-label="Tipo de cita"
+          className="input md:w-auto"
         >
           <option value="all">Todos los tipos</option>
           {appointmentTypes.map((t) => (
